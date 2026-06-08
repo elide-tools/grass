@@ -15,7 +15,7 @@ mod builtin_imports {
     pub(crate) use codemap::{Span, Spanned};
 
     #[cfg(feature = "random")]
-    pub(crate) use rand::{distributions::Alphanumeric, thread_rng, Rng};
+    pub(crate) use rand::{distr::Alphanumeric, rng, Rng};
 
     pub(crate) use crate::{
         ast::{Argument, ArgumentDeclaration, ArgumentResult, MaybeEvaledArguments},
