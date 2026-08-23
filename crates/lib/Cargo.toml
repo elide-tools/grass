@@ -40,7 +40,6 @@ rustdoc-args = ["--cfg", "doc_cfg"]
 
 [dependencies]
 wasm-bindgen = { version = "0.2", optional = true }
-getrandom = { version = "0.2", features = ["js"] }
 grass_compiler = { path = "../compiler", version = "=0.13.4", default-features = false }
 include_sass = { path = "../include_sass", version = "0.13.4", optional = true }
 clap = { version = "4.3.10", optional = true }
@@ -59,3 +58,8 @@ nightly = ["include_sass/nightly"]
 [dev-dependencies]
 tempfile = "3.3.0"
 paste = "1.0.3"
+
+# Only wasm builds need getrandom's js backend; keeping it unconditional pulled
+# getrandom 0.2 into every native graph.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
